@@ -1,20 +1,5 @@
-from django.conf import settings
-settings.AUTH_USER_MODEL
-related_name=?
-on_delete=models.PROTECT
-null=True =/= blank=True?
-models.TextChoices
-models.DateTimeField() =/= models.DateTime()?
-models.OneToOneField() =/= models.ForeignKey() =/= models.ManyToManyField()?
-class Meta -> verbose_name=
-class Meta -> verbose_name_plural=
-Si el campo siempre debe ser valor positivo: models.PositiveIntegerField()
-usuario__username?
-usuario.username?
-constraints en Meta
 admin.site.register(modelo)
 auto_now_add=True
-crear una vista para añadir cosas sin usar el adminSite o la shell
 OPERACIONES CRUD MUY IMPORTANTE PARA EL EXAMEN
 
 CHULETA CLASE
