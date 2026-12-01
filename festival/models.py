@@ -45,14 +45,6 @@ class Escenario(models.Model):
             models.CheckConstraint(condition=Q(aforo__gt=0), name="aforoMayor0"),
         ]
 
-    @property
-    def aforoTotal(self):
-        return self.escenarios.aggregate(t=Sum("aforo"))["t"] or 0
-
-    def clean(self):
-        if self.pk and self.entradasDisponibles > self.aforoTotal:
-            raise ValidationError("Las entradas disponibles no pueden superar la suma de aforos.")
-
     def __str__(self):
         return self.nombre
 
@@ -76,6 +68,14 @@ class Concierto(models.Model):
             models.CheckConstraint(condition=Q(precio__gte=0), name="precioNoNegativo"),
         ]
 
+    @property
+    def aforoTotal(self):
+        return self.escenarios.aggregate(t=Sum("aforo"))["t"] or 0
+
+    def clean(self):
+        if self.pk and self.entradasDisponibles > self.aforoTotal:
+            raise ValidationError("Las entradas disponibles no pueden superar la suma de aforos.")
+
     def __str__(self):
         return f"{self.nombre} | {self.precio}€ "
 
@@ -89,8 +89,8 @@ class PerfilAsistente(models.Model):
 
     class Meta:
         ordering = ['usuario__username']
-        verbose_name = "usuario"
-        verbose_name_plural = "usuarios"
+        verbose_name = "perfil de asistente"
+        verbose_name_plural = "perfiles de asistentes"
 
     def __str__(self):
         return self.usuario.username
