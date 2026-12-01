@@ -54,6 +54,7 @@ class Concierto(models.Model):
     fechaHora = models.DateTimeField()
     duracion = models.PositiveIntegerField(help_text="En minutos")
     precio = models.DecimalField(max_digits=6, decimal_places=2)
+    descripcion = models.TextField(blank=True, default="")
     escenarios = models.ManyToManyField(Escenario, related_name="conciertos")
     artistas = models.ManyToManyField(Artista, related_name="conciertos")
     entradasDisponibles = models.PositiveIntegerField()
