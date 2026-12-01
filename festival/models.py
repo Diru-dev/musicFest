@@ -45,6 +45,14 @@ class Escenario(models.Model):
             models.CheckConstraint(condition=Q(aforo__gt=0), name="aforoMayor0"),
         ]
 
+    @property
+    def aforoTotal(self):
+        return self.escenarios.aggregate(t=Sum("aforo"))["t"] or 0
+
+    def clean(self):
+        if self.pk and self.entradasDisponibles > self.aforoTotal:
+            raise ValidationError("Las entradas disponibles no pueden superar la suma de aforos.")
+
     def __str__(self):
         return self.nombre
 
